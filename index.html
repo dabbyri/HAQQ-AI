@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="haqq-locked">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#102d33" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="HAQQ AI" />
+    <meta
+      name="description"
+      content="HAQQ AI — independent Arabic / Hebrew consumer-guidance model. Personal data stays local."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:" />
+    <title>HAQQ AI | حقّك | הזכויות שלך</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="router-weights.js" defer></script>
+    <script src="classifier.js" defer></script>
+    <script src="case-facts.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="إغلاق القائمة"></button>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="mark"><img src="icon.svg" alt="HAQQ AI" /></div>
+          <div class="brand-words">
+            <strong>HAQQ <span>AI</span></strong
+            ><small>حقّك · הזכויות שלך</small>
+          </div>
+          <button id="closeSidebar" type="button" class="sidebar-close" aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <div class="side-note" data-ar="مساحة العمل" data-he="מרחב העבודה">مساحة العمل</div>
+        <nav class="side-actions">
+          <button type="button" id="newChat" class="side-action side-new">
+            <span class="nav-icon">＋</span
+            ><span data-ar="محادثة جديدة" data-he="שיחה חדשה">محادثة جديدة</span>
+          </button>
+          <button type="button" id="openVault" class="side-action">
+            <span class="nav-icon">▣</span
+            ><span data-ar="القضايا المحفوظة" data-he="תיקים שמורים">القضايا المحفوظة</span>
+          </button>
+          <button type="button" id="showSources" class="side-action">
+            <span class="nav-icon">↗</span
+            ><span data-ar="المصادر الرسمية" data-he="מקורות רשמיים">المصادر الرسمية</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-badge">
+            <span class="privacy-lock">♧</span>
+            <div>
+              <strong data-ar="خصوصيتك مهمة" data-he="הפרטיות שלך חשובה">خصوصيتك مهمة</strong
+              ><small data-ar="نص القضية يبقى على جهازك" data-he="תוכן הפנייה נשאר במכשיר שלך"
+                >نص القضية يبقى على جهازك</small
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="right-panel">
+        <header class="top">
+          <div class="head-title">
+            <button
+              type="button"
+              id="openSidebar"
+              class="head-icon menu-button"
+              aria-label="فتح القائمة"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+            <div class="head-brand">
+              <strong>HAQQ <span>AI</span></strong
+              ><small data-ar="مساعد حقوق المستهلك" data-he="עוזר לזכויות צרכנים">مساعد حقوق المستهلك</small>
+            </div>
+          </div>
+          <div class="head-actions">
+            <div class="lang">
+              <button type="button" id="arLang" lang="ar">العربية</button
+              ><button type="button" id="heLang" lang="he">עברית</button>
+            </div>
+            <button type="button" id="mobileNewChat" class="head-icon mobile-new" aria-label="محادثة جديدة">
+              ＋
+            </button>
+          </div>
+        </header>
+        <main class="main">
+          <div class="intro" id="intro">
+            <h1 data-ar="شو صار معك؟" data-he="מה קרה?">شو صار معك؟</h1>
+            <p
+              data-ar="احكِ عن المشكلة بدون أسماء أو أرقام شخصية. بنساعدك ترتّب الخطوات وتكتب رسالة للجهة المناسبة."
+              data-he="תארו את הבעיה בלי שמות או מספרים אישיים. נעזור לכם לתכנן את הצעדים ולנסח פנייה לגורם המתאים."
+            >
+              احكِ عن المشكلة بدون أسماء أو أرقام شخصية. بنساعدك ترتّب الخطوات وتكتب رسالة للجهة المناسبة.
+            </p>
+            <div id="composeHome"></div>
+            <div class="prompt-label" data-ar="جرّب سؤالًا للبدء" data-he="אפשר להתחיל מכאן">
+              جرّب سؤالًا للبدء
+            </div>
+            <div class="quick-prompts">
+              <button id="samplePhone" type="button" class="chip">
+                <span class="chip-emoji">▣</span
+                ><span class="chip-info"
+                  ><strong data-ar="اشتريت جهاز وتعطّل" data-he="המכשיר התקלקל">اشتريت جهاز وتعطّل</strong
+                  ><small data-ar="الضمان وحقوق الشراء" data-he="אחריות וזכויות רכישה"
+                    >الضمان وحقوق الشراء</small
+                  ></span
+                ><b class="chip-end">↗</b>
+              </button>
+              <button id="sampleBank" type="button" class="chip">
+                <span class="chip-emoji">▤</span
+                ><span class="chip-info"
+                  ><strong data-ar="البنك خصم مرتين" data-he="חיוב כפול מהבנק">البنك خصم مرتين</strong
+                  ><small data-ar="المعاملات والرسوم" data-he="חיובים ועמלות">المعاملات والرسوم</small></span
+                ><b class="chip-end">↗</b>
+              </button>
+              <button id="sampleBus" type="button" class="chip">
+                <span class="chip-emoji">↗</span
+                ><span class="chip-info"
+                  ><strong data-ar="مشكلة مع المواصلات" data-he="בעיה בתחבורה ציבורית"
+                    >مشكلة مع المواصلات</strong
+                  ><small data-ar="الخطوط والخدمة" data-he="קווים ושירות">الخطوط والخدمة</small></span
+                ><b class="chip-end">↗</b>
+              </button>
+            </div>
+          </div>
+          <div id="progress" hidden></div>
+          <div class="conversation" id="conversation" role="log" aria-live="polite"></div>
+          <div id="quickOptions" class="choices"></div>
+          <div id="result" class="result" hidden></div>
+          <section id="vaultPanel" class="vault-panel" hidden>
+            <div class="panel-heading">
+              <h2 data-ar="خزنتك الخاصة" data-he="הכספת הפרטית שלך">خزنتك الخاصة</h2>
+              <button class="text-button" id="closeVault">✕</button>
+            </div>
+            <p id="vaultDescription" class="muted"></p>
+            <div id="vaultFields"></div>
+            <div id="vaultCases"></div>
+            <div class="vault-actions">
+              <button id="backupVault" disabled data-ar="تنزيل نسخة مشفّرة" data-he="הורדת גיבוי מוצפן">
+                تنزيل نسخة مشفّرة</button
+              ><label class="import-label"
+                ><span data-ar="استيراد نسخة HAQQ" data-he="ייבוא גיבוי HAQQ">استيراد نسخة HAQQ</span
+                ><input type="file" id="importBackup" accept=".json,application/json" /></label
+              ><button id="lockVault" disabled data-ar="قفل الخزنة" data-he="נעילת הכספת">قفل الخزنة</button>
+            </div>
+          </section>
+        </main>
+        <footer class="bottom">
+          <div class="consent-footer">
+            <button id="reviewConsent" type="button" data-ar="خصوصيتك والموافقة" data-he="פרטיות והסכמה">
+              خصوصيتك والموافقة</button
+            ><span id="localStatus" class="local-status" role="status"></span>
+          </div>
+          <div class="composer">
+            <textarea
+              id="prompt"
+              rows="1"
+              maxlength="3000"
+              aria-label="Problem"
+              data-ar-placeholder="اكتب تفاصيل المشكلة هنا…"
+              data-he-placeholder="כתבו כאן את פרטי המקרה…"
+              placeholder="اكتب تفاصيل المشكلة هنا…"
+            ></textarea
+            ><button id="send" type="button" aria-label="إرسال الرسالة" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          </div>
+          <p
+            class="fine"
+            data-ar="HAQQ AI يساعدك على فهم خياراتك، وليس بديلًا عن المشورة القانونية. تحقق من المصادر الرسمية."
+            data-he="HAQQ AI מסייע להבין אפשרויות, אינו תחליף לייעוץ משפטי. בדקו מקורות רשמיים."
+          >
+            محرك مصنّف صغير مستقل، وليس محاميًا أو نموذج محادثة كبيرًا. لا يرسل شكاوى، ولا يضمن نتائج.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <section
+      id="consentGate"
+      class="consent-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="consentTitle"
+      aria-describedby="consentSummary"
+    >
+      <div class="consent-dialog">
+        <div class="art">
+          <div class="wordmark" dir="ltr"><img src="icon.svg" width="37" alt="" />HAQQ <span>AI</span></div>
+          <canvas width="800" height="760" id="balance" aria-hidden="true"></canvas>
+          <strong data-ar="حقّك كمستهلك" data-he="הזכויות שלך כצרכן">حقّك كمستهلك</strong>
+          <p data-ar="من وصف المشكلة لرسالة جاهزة للمراجعة" data-he="מתיאור הבעיה עד לטיוטת פנייה לבדיקה">
+            من وصف المشكلة لرسالة جاهزة للمراجعة
+          </p>
+        </div>
+        <div class="terms">
+          <div class="lang">
+            <button type="button" id="gatearLang" lang="ar">العربية</button
+            ><button type="button" id="gateheLang" lang="he">עברית</button>
+          </div>
+          <h2 id="consentTitle" data-ar="خصوصيتك أولًا" data-he="הפרטיות שלך קודמת לכול">خصوصيتك أولًا</h2>
+          <p
+            id="consentSummary"
+            data-ar="بنحلّل وصف المشكلة على جهازك. نصّ الشكوى ما بنرسله للخادم، وبنحفظ القضية فقط إذا اخترت الخزنة المشفّرة."
+            data-he="תיאור הבעיה מסווג במכשיר שלך. תוכן התלונה אינו נשלח לשרת והתיק נשמר רק אם בחרת לשמור אותו בכספת המוצפנת."
+          >
+            بنحلّل وصف المشكلة على جهازك. نصّ الشكوى ما بنرسله للخادم، وبنحفظ القضية فقط إذا اخترت الخزنة
+            المشفّرة.
+          </p>
+          <div class="terms-box">
+            <p
+              data-ar="الإرشادات عامة، ولا تغني عن استشارة قانونية. راجع الرسالة والمصدر الرسمي قبل الإرسال. التطبيق ما برسل شكوى بالنيابة عنك."
+              data-he="המידע כללי ואינו תחליף לייעוץ משפטי. יש לבדוק את הפנייה ואת המקור הרשמי לפני השליחה. האפליקציה אינה שולחת תלונות בשמך."
+            >
+              الإرشادات عامة، ولا تغني عن استشارة قانونية. راجع الرسالة والمصدر الرسمي قبل الإرسال. التطبيق ما
+              برسل شكوى بالنيابة عنك.
+            </p>
+          </div>
+          <p id="gateNotice" role="status"></p>
+          <button id="acceptConsent" type="button" data-ar="أوافق وأبدأ" data-he="אישור והתחלה">
+            أوافق وأبدأ</button
+          ><button id="declineConsent" type="button" data-ar="لا أوافق" data-he="איני מסכים/ה">
+            لا أوافق
+          </button>
+        </div>
+      </div>
+    </section>
+    <dialog id="sourcesPanel">
+      <div class="panel-heading">
+        <h2 data-ar="دليل الجهات الرسمية" data-he="מדריך הרשויות">دليل الجهات الرسمية</h2>
+        <form method="dialog"><button id="closeSources">✕</button></form>
+      </div>
+      <div id="sourceList"></div>
+    </dialog>
+    <script src="design.js" defer></script>
+  </body>
+</html>
